@@ -7,12 +7,16 @@ import repositoriesRoutes from "./routes/repositories";
 import userRoutes from "./routes/user";
 import errorHandler from "./middlewares/errorHandler";
 import notFound from "./middlewares/notFound";
+import path from "path";
 
 const app = express();
 const PORT = process.env.PORT || 3000;
 
 // Middleware
 app.use(express.json());
+
+// Serve static files from the public directory
+app.use(express.static(path.join(__dirname, "public")));
 
 // Default route
 app.get("/", (req: Request, res: Response) => {
